@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>러너웨이에듀 | 기업교육 · 강연 · MC 섭외</title>
-<meta name="description" content="교육은 재미가 없으면 의미도 없다! 심리학 기반 전문 강사진이 조직의 소통과 몰입, 변화를 설계합니다. 강연 · 팀빌딩 · 워크숍 · 행사 MC.">
+<meta name="description" content="교육은 재미가 없으면 의미도 없다! 심리학 기반 전문 강사진이 조직의 소통과 몰입, 변화를 설계합니다. 강연 · 팀빌딩 · 워크숍 · MC.">
 <meta name="theme-color" content="#0B0D12">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="러너웨이에듀">
 <meta property="og:title" content="러너웨이에듀 | 기업교육 · 강연 · MC 섭외">
-<meta property="og:description" content="교육은 재미가 없으면 의미도 없다! 심리학 기반 기업교육 전문 강사진의 강연 · 팀빌딩 · 워크숍 · 행사 MC.">
+<meta property="og:description" content="교육은 재미가 없으면 의미도 없다! 심리학 기반 기업교육 전문 강사진의 강연 · 팀빌딩 · 워크숍 · MC.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Cpath d='M18 44V20h6v18h16v6H18z' fill='%23D4AF37'/%3E%3Ccircle cx='45' cy='23' r='4' fill='%23D4AF37'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -109,13 +109,13 @@ strong{font-weight:700}
 .header__inner{position:relative;height:100%;display:flex;align-items:center;gap:clamp(10px,2vw,24px)}
 
 .brand{display:inline-flex;align-items:center;gap:11px;flex:none}
+/* 공식 로고: 흰 둥근 사각 배지 안에 iw 심볼(투명 PNG)을 배치 */
 .brand__mark{
-  width:36px;height:36px;border-radius:10px;flex:none;
-  display:grid;place-items:center;
-  background:linear-gradient(150deg,rgba(var(--accent-rgb),.22),rgba(var(--accent-rgb),.04));
-  border:1px solid rgba(var(--accent-rgb),.35);
+  width:42px;height:42px;border-radius:12px;flex:none;overflow:hidden;
+  display:grid;place-items:center;background:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 0 0 1px rgba(11,13,18,.07);
 }
-.brand__mark svg{width:18px;height:18px}
+.brand__mark img{width:100%;height:100%;object-fit:contain}
 .brand__txt{display:flex;flex-direction:column;line-height:1.15}
 .brand__txt strong{font-size:16px;font-weight:800;letter-spacing:-.02em}
 .brand__txt small{font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);text-transform:uppercase;margin-top:2px}
@@ -401,6 +401,48 @@ strong{font-weight:700}
 @media (max-width:980px){.ref-grid{grid-template-columns:repeat(2,1fr)}.ref--note{grid-column:span 2}}
 @media (max-width:620px){.ref-grid{grid-template-columns:1fr}.ref--note{grid-column:span 1}}
 
+/* ---------- 고객사 로고월 (3×3) ---------- */
+.clientwall{margin-top:clamp(46px,6vw,76px);padding-top:clamp(34px,4.4vw,52px);border-top:1px solid var(--line)}
+.clientwall__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.clientwall__note{font-size:12px;color:var(--muted-2);letter-spacing:.02em}
+.clientwall__title{font-size:clamp(19px,2.2vw,25px);font-weight:800;letter-spacing:-.03em;margin-top:14px}
+.clientwall__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(20px,2.6vw,28px)}
+.cw{
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  min-height:92px;padding:14px 12px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.075);
+  background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.008));
+  color:#B7C1CF;
+  transition:border-color .25s ease,color .25s ease,background .25s ease,transform .25s ease;
+}
+.cw:hover{border-color:rgba(255,255,255,.22);background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.015));color:#F4F7FB;transform:translateY(-2px)}
+.cw__sym{flex:none;width:30px;height:30px;color:#9EA9B8;transition:color .25s ease}
+.cw:hover .cw__sym{color:#EEF2F8}
+.cw__sym svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cw__sym .cw__dot{fill:currentColor;stroke:none}
+.cw__sym .cw__solid{fill:currentColor;stroke:none;fill-opacity:.9}
+.cw__tx{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.cw__oval{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:7px 17px 8px;border:1.5px solid currentColor;border-radius:50%;
+}
+.cw__name{font-size:15px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.cw__name--latin{font-size:13.5px;letter-spacing:.14em;font-weight:700}
+.cw__name--wordmark{font-size:15.5px;letter-spacing:-.03em}
+.cw__sub{font-size:8.5px;letter-spacing:.2em;color:var(--muted-2);margin-top:5px;text-transform:uppercase}
+@media (max-width:760px){
+  .clientwall__grid{grid-template-columns:repeat(2,1fr)}
+  .clientwall__grid li:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:520px){
+  .cw{min-height:80px;padding:12px 8px;gap:8px;border-radius:13px}
+  .cw__sym{width:25px;height:25px}
+  .cw__name{font-size:13.5px}
+  .cw__name--latin{font-size:12px;letter-spacing:.1em}
+  .cw__name--wordmark{font-size:13.5px}
+  .cw__sub{font-size:8px;letter-spacing:.14em;margin-top:4px}
+}
+
 /* ---------- 섭외 절차 ---------- */
 .process__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,4.5vw,64px);align-items:start}
 .process__head .btn{margin-top:26px}
@@ -548,11 +590,8 @@ strong{font-weight:700}
 <header class="site-header" id="siteHeader">
   <div class="wrap header__inner">
     <a class="brand" href="#top" aria-label="러너웨이에듀 홈">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M4 18V6h3v9h9v3H4z" fill="var(--accent)"/>
-          <circle cx="18" cy="8" r="2.2" fill="var(--accent)"/>
-        </svg>
+      <span class="brand__mark">
+        <img src="./images/logo-lw.png" alt="" width="84" height="84" loading="eager" decoding="async">
       </span>
       <span class="brand__txt">
         <strong>러너웨이에듀</strong>
@@ -592,7 +631,7 @@ strong{font-weight:700}
             조직의 소통과 몰입, 변화를 설계합니다.
           </p>
           <p class="hero__kinds">
-            <span>강연</span><span>팀빌딩</span><span>워크숍</span><span>행사 MC</span>
+            <span>강연</span><span>팀빌딩</span><span>워크숍</span><span>MC</span>
           </p>
           <div class="hero__actions">
             <a class="btn btn--accent" href="#contact">
@@ -609,7 +648,7 @@ strong{font-weight:700}
             <li><span>01</span><div><strong>조직활성화 · 팀빌딩</strong><small>라포형성 · 칩빌딩 · 비전 형상화</small></div></li>
             <li><span>02</span><div><strong>회복탄력성 · 스트레스 관리</strong><small>마음의 근력 · 진단 · 자기돌봄</small></div></li>
             <li><span>03</span><div><strong>소통 · 세대공감 · 셀프리더십</strong><small>MBTI · 교류분석 · 긍정 커뮤니케이션</small></div></li>
-            <li><span>04</span><div><strong>행사 MC · 토크콘서트</strong><small>성과공유회 · 소통 콘서트 · 퀴즈쇼</small></div></li>
+            <li><span>04</span><div><strong>MC · 토크콘서트</strong><small>성과공유회 · 소통 콘서트 · 퀴즈쇼</small></div></li>
           </ul>
           <div class="panel__foot">
             <span>기업 · 공공기관 · 병원 · 제조</span>
@@ -877,7 +916,7 @@ strong{font-weight:700}
               <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3M9 21h6"/></svg>
             </span>
           </div>
-          <h3>행사 MC · 토크콘서트 · 레크리에이션</h3>
+          <h3>MC · 토크콘서트 · 레크리에이션</h3>
           <p class="program__sub">행사의 성격에 맞춰 진행을 설계합니다</p>
           <ul>
             <li>기업 성과공유회 · 시상식 진행</li>
@@ -999,6 +1038,65 @@ strong{font-weight:700}
           </a>
         </article>
       </div>
+
+      <!-- 고객사 로고월 -->
+      <div class="clientwall reveal">
+        <div class="clientwall__head">
+          <p class="eyebrow">Clients</p>
+          <p class="clientwall__note">기업 · 금융 · 병원 · 유통 · 제조</p>
+        </div>
+        <h2 class="clientwall__title">함께한 고객사</h2>
+        <ul class="clientwall__grid">
+          <li class="cw">
+            <span class="cw__oval"><span class="cw__name cw__name--latin">SAMSUNG</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 24.6c0-6.8-4.3-10.4-9.4-10.4 0 6.8 3.9 10.4 9.4 10.4z"/><path d="M16 24.6c0-6.8 4.3-10.4 9.4-10.4 0 6.8-3.9 10.4-9.4 10.4z"/><path d="M11 27.4h10"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name">SK하이닉스</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="4.6" y="6.4" width="22.8" height="19.2" rx="6"/><path d="M9.8 20.4l4.4-5.8 2.9 3.4 5.1-6.6"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name">IBK기업은행</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="10.4" r="4.6"/><circle cx="9.6" cy="16.2" r="3.4"/><circle cx="22.4" cy="16.2" r="3.4"/><path d="M16 17.6V26"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name">서울아산병원</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M12.6 10.4h3.5a5.6 5.6 0 010 11.2h-3.5z"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name cw__name--wordmark">대상</span><span class="cw__sub">Daesang</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4.6L18.9 12.6L27.4 12.9L20.7 18.1L23.1 26.3L16 21.5L8.9 26.3L11.3 18.1L4.6 12.9L13.1 12.6Z"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name">KB국민은행</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M22.6 10.6c-1.8-2.2-4.6-2.9-6.9-2-2.6 1-3.4 4-1.5 5.7 2 1.7 7 1.4 8.6 3.8 1.5 2.2-.4 5.5-3.6 5.9-2.6.3-5-.8-6.4-2.7"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name cw__name--wordmark">신세계</span><span class="cw__sub">Shinsegae</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__tx"><span class="cw__name cw__name--wordmark" style="font-size:21px;letter-spacing:.01em;font-weight:800">kt</span></span>
+          </li>
+          <li class="cw">
+            <span class="cw__sym" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="13.6" ry="9"/><path d="M12.7 11.4l-1.8 9.2M21.1 11.4l-1.8 9.2M11.7 16.1h9.6"/></svg>
+            </span>
+            <span class="cw__tx"><span class="cw__name cw__name--wordmark">현대</span><span class="cw__sub">Hyundai</span></span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -1116,7 +1214,7 @@ strong{font-weight:700}
                 <option value="강연">강연</option>
                 <option value="팀빌딩">팀빌딩</option>
                 <option value="회복탄력성">회복탄력성</option>
-                <option value="행사 MC">행사 MC</option>
+                <option value="MC">MC</option>
                 <option value="기타">기타</option>
               </select>
             </div>
@@ -1150,15 +1248,12 @@ strong{font-weight:700}
     <div class="footer__top">
       <div class="footer__brand">
         <a class="brand" href="#top" aria-label="러너웨이에듀 홈">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 18V6h3v9h9v3H4z" fill="var(--accent)"/>
-              <circle cx="18" cy="8" r="2.2" fill="var(--accent)"/>
-            </svg>
+          <span class="brand__mark">
+            <img src="./images/logo-lw.png" alt="" width="84" height="84" loading="lazy" decoding="async">
           </span>
           <span class="brand__txt"><strong>러너웨이에듀</strong><small>Learnerway Edu</small></span>
         </a>
-        <p class="footer__tagline">교육은 재미가 없으면 의미도 없다!<br>심리학 기반 기업교육 · 강연 · 팀빌딩 · 행사 MC</p>
+        <p class="footer__tagline">교육은 재미가 없으면 의미도 없다!<br>심리학 기반 기업교육 · 강연 · 팀빌딩 · MC</p>
       </div>
 
       <nav class="footer__nav" aria-label="바로가기">
