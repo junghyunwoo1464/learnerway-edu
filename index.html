@@ -242,29 +242,29 @@ strong{font-weight:700}
 .clients__list li:not(:last-child)::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--muted-2);opacity:.7}
 
 /* ---------- 소개 ---------- */
-.about__grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:start}
+.about__grid{display:block}
 .about__quote{
   margin-top:28px;padding:22px 24px;border-left:2px solid var(--accent);border-radius:0 14px 14px 0;
   background:linear-gradient(90deg,rgba(var(--accent-rgb),.09),transparent 80%);
   font-size:15px;color:#CBD3DE;line-height:1.75;
 }
 .about__quote small{display:block;margin-top:8px;font-size:12px;color:var(--muted-2);letter-spacing:.02em}
-.pillars{display:grid;gap:14px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,44px)}
 .pillar{
-  display:grid;grid-template-columns:46px 1fr;gap:16px;padding:22px;
+  display:flex;flex-direction:column;padding:0;overflow:hidden;
   border:1px solid var(--line);border-radius:18px;
   background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
   transition:border-color .25s ease,transform .25s ease;
 }
 .pillar:hover{border-color:rgba(var(--accent-rgb),.32);transform:translateY(-2px)}
-.pillar__ico{
-  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;
-  border:1px solid rgba(var(--accent-rgb),.28);background:rgba(var(--accent-rgb),.07);
-}
-.pillar__ico svg{width:21px;height:21px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pillar h3{font-size:16px;font-weight:700;letter-spacing:-.02em}
-.pillar p{font-size:13.8px;color:var(--muted);line-height:1.72;margin-top:6px}
-@media (max-width:920px){.about__grid{grid-template-columns:1fr}}
+.pillar__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#11151d;border-bottom:1px solid var(--line)}
+.pillar__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pillar__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,18,0) 58%,rgba(11,13,18,.42));pointer-events:none}
+.pillar:hover .pillar__media img{transform:scale(1.04)}
+.pillar__body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.pillar h3{font-size:16.5px;font-weight:700;letter-spacing:-.02em}
+.pillar p{font-size:13.8px;color:var(--muted);line-height:1.72;margin-top:8px}
+@media (max-width:920px){.about__grid{grid-template-columns:1fr}.pillars{grid-template-columns:1fr;gap:14px}}
 
 /* ---------- 강사진 ---------- */
 .mentor{
@@ -698,30 +698,30 @@ strong{font-weight:700}
 
       <div class="pillars">
         <article class="pillar reveal">
-          <div class="pillar__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M6 8l-2 6a3 3 0 006 0L8 8M18 8l-2 6a3 3 0 006 0l-2-6"/></svg>
+          <div class="pillar__media">
+            <img src="images/pillar-1-psychology.jpg" alt="따뜻한 조명 아래 테이블에 둘러앉아 심리 진단 워크시트를 보며 대화하는 한국인 전문가와 참가자들" width="800" height="500" loading="lazy" decoding="async">
           </div>
-          <div>
+          <div class="pillar__body">
             <h3>심리학 기반 설계</h3>
             <p>MBTI·교류분석(TA), 회복탄력성 진단 등 심리학 이론과 진단 도구를 교육에 연결합니다. 느낌이 아니라 근거로 사람을 이해하고 움직입니다.</p>
           </div>
         </article>
 
         <article class="pillar reveal">
-          <div class="pillar__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 15l4-4 3 3 5-6 4 4M4 20h16"/><circle cx="7" cy="7" r="2"/></svg>
+          <div class="pillar__media">
+            <img src="images/pillar-2-experiential.jpg" alt="워크숍 테이블에 둘러앉아 컬러 블록을 함께 쌓으며 웃고 협업하는 한국 직장인 팀원들" width="800" height="500" loading="lazy" decoding="async">
           </div>
-          <div>
+          <div class="pillar__body">
             <h3>참여형 · 체험형</h3>
             <p>칩빌딩·컵빌딩, 레고 비전 시티, 액션러닝, 소통 콘서트까지. 앉아서 듣는 교육이 아니라 몸과 마음이 함께 움직이는 시간을 만듭니다.</p>
           </div>
         </article>
 
         <article class="pillar reveal">
-          <div class="pillar__ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.4-7 10-7 10z"/></svg>
+          <div class="pillar__media">
+            <img src="images/pillar-3-custom.jpg" alt="모던한 강연장에서 청중과 눈을 맞추며 마이크로 강연하는 한국인 강사" width="800" height="500" loading="lazy" decoding="async">
           </div>
-          <div>
+          <div class="pillar__body">
             <h3>현장 맞춤</h3>
             <p>기업·공공기관·병원·제조 현장의 고민은 저마다 다릅니다. 조직의 목표와 교육 대상에 맞춰 프로그램을 다시 설계합니다.</p>
           </div>
