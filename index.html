@@ -189,6 +189,17 @@ strong{font-weight:700}
           mask-image:radial-gradient(ellipse 78% 62% at 50% 26%,#000 12%,transparent 72%);
   opacity:.5;
 }
+/* 사옥 사진 배경 — 다크 스크림을 얹어 잔잔하게 */
+.hero__photo{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(to bottom,rgba(11,13,18,0) 38%,rgba(11,13,18,.34) 62%,rgba(11,13,18,.78) 82%,rgba(11,13,18,.98) 94%,var(--bg) 100%),
+    linear-gradient(94deg,rgba(11,13,18,.98) 0%,rgba(11,13,18,.96) 26%,rgba(11,13,18,.88) 42%,rgba(11,13,18,.76) 56%,rgba(11,13,18,.68) 72%,rgba(11,13,18,.64) 86%,rgba(11,13,18,.7) 100%),
+    url("images/hero-bg.jpg");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:right center;
+}
 .hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(30px,4.5vw,68px);align-items:center}
 .hero h1{
   font-size:clamp(33px,5.1vw,60px);line-height:1.2;font-weight:800;letter-spacing:-.04em;margin-top:22px;
@@ -206,7 +217,8 @@ strong{font-weight:700}
 /* 프로그램 인덱스 패널 */
 .panel{
   position:relative;border:1px solid var(--line);border-radius:24px;padding:26px 24px 20px;
-  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(9,11,16,.62);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
   box-shadow:0 24px 60px rgba(0,0,0,.35);
 }
 .panel::before{
@@ -229,6 +241,17 @@ strong{font-weight:700}
   .hero__inner{grid-template-columns:1fr}
   .panel{order:2}
   .hero__sub{max-width:52ch}
+}
+/* 모바일: 사옥 사진은 헤더 아래 띠로 깔고 아래로 갈수록 배경색에 녹아들게 */
+@media (max-width:760px){
+  .hero__photo{
+    inset:var(--header-h) 0 auto;height:clamp(260px,46vh,420px);
+    background-image:
+      linear-gradient(to bottom,rgba(11,13,18,1) 0,rgba(11,13,18,0) 34px),
+      linear-gradient(to bottom,rgba(11,13,18,.7) 0%,rgba(11,13,18,.68) 26%,rgba(11,13,18,.72) 48%,rgba(11,13,18,.86) 70%,rgba(11,13,18,.96) 88%,var(--bg) 100%),
+      url("images/hero-bg.jpg");
+    background-position:right center;
+  }
 }
 @media (max-width:560px){
   .hero__actions .btn{flex:1 1 auto}
@@ -451,6 +474,15 @@ strong{font-weight:700}
 }
 
 /* ---------- 섭외 절차 ---------- */
+#process{
+  background-image:
+    linear-gradient(to bottom,var(--bg) 0%,rgba(11,13,18,.5) 9%,rgba(11,13,18,.5) 91%,var(--bg) 100%),
+    linear-gradient(96deg,rgba(11,13,18,.955) 0%,rgba(11,13,18,.925) 32%,rgba(11,13,18,.9) 56%,rgba(11,13,18,.88) 78%,rgba(11,13,18,.94) 100%),
+    url("images/process-bg.jpg");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center 44%;
+}
 .process__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,4.5vw,64px);align-items:start}
 .process__head .btn{margin-top:26px}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
@@ -627,7 +659,7 @@ strong{font-weight:700}
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__bg" aria-hidden="true"><div class="hero__photo"></div></div>
     <div class="wrap">
       <div class="hero__inner">
         <div class="hero__lead">
