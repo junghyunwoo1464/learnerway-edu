@@ -193,8 +193,8 @@ strong{font-weight:700}
 .hero__photo{
   position:absolute;inset:0;z-index:-1;pointer-events:none;
   background-image:
-    linear-gradient(to bottom,rgba(11,13,18,0) 38%,rgba(11,13,18,.34) 62%,rgba(11,13,18,.78) 82%,rgba(11,13,18,.98) 94%,var(--bg) 100%),
-    linear-gradient(94deg,rgba(11,13,18,.98) 0%,rgba(11,13,18,.96) 26%,rgba(11,13,18,.88) 42%,rgba(11,13,18,.76) 56%,rgba(11,13,18,.68) 72%,rgba(11,13,18,.64) 86%,rgba(11,13,18,.7) 100%),
+    linear-gradient(to bottom,rgba(11,13,18,0) 40%,rgba(11,13,18,.14) 62%,rgba(11,13,18,.46) 82%,rgba(11,13,18,.84) 93%,var(--bg) 100%),
+    linear-gradient(94deg,rgba(11,13,18,.94) 0%,rgba(11,13,18,.9) 18%,rgba(11,13,18,.8) 30%,rgba(11,13,18,.6) 42%,rgba(11,13,18,.4) 54%,rgba(11,13,18,.26) 68%,rgba(11,13,18,.2) 84%,rgba(11,13,18,.26) 100%),
     url("images/hero-bg.jpg");
   background-repeat:no-repeat;
   background-size:cover;
@@ -247,8 +247,8 @@ strong{font-weight:700}
   .hero__photo{
     inset:var(--header-h) 0 auto;height:clamp(260px,46vh,420px);
     background-image:
-      linear-gradient(to bottom,rgba(11,13,18,1) 0,rgba(11,13,18,0) 34px),
-      linear-gradient(to bottom,rgba(11,13,18,.7) 0%,rgba(11,13,18,.68) 26%,rgba(11,13,18,.72) 48%,rgba(11,13,18,.86) 70%,rgba(11,13,18,.96) 88%,var(--bg) 100%),
+      linear-gradient(to bottom,rgba(11,13,18,1) 0,rgba(11,13,18,0) 30px),
+      linear-gradient(to bottom,rgba(11,13,18,.46) 0%,rgba(11,13,18,.4) 22%,rgba(11,13,18,.42) 44%,rgba(11,13,18,.54) 66%,rgba(11,13,18,.8) 86%,var(--bg) 100%),
       url("images/hero-bg.jpg");
     background-position:right center;
   }
@@ -476,8 +476,9 @@ strong{font-weight:700}
 /* ---------- 섭외 절차 ---------- */
 #process{
   background-image:
-    linear-gradient(to bottom,var(--bg) 0%,rgba(11,13,18,.5) 9%,rgba(11,13,18,.5) 91%,var(--bg) 100%),
-    linear-gradient(96deg,rgba(11,13,18,.955) 0%,rgba(11,13,18,.925) 32%,rgba(11,13,18,.9) 56%,rgba(11,13,18,.88) 78%,rgba(11,13,18,.94) 100%),
+    linear-gradient(to bottom,var(--bg) 0%,rgba(11,13,18,0) 7%,rgba(11,13,18,0) 93%,var(--bg) 100%),
+    radial-gradient(680px 480px at 15% 44%,rgba(11,13,18,.66),transparent 72%),
+    linear-gradient(96deg,rgba(11,13,18,.82) 0%,rgba(11,13,18,.78) 28%,rgba(11,13,18,.73) 50%,rgba(11,13,18,.69) 72%,rgba(11,13,18,.71) 100%),
     url("images/process-bg.jpg");
   background-repeat:no-repeat;
   background-size:cover;
@@ -488,7 +489,8 @@ strong{font-weight:700}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
 .step{
   position:relative;padding:24px 22px;border:1px solid var(--line);border-radius:18px;
-  background:linear-gradient(165deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  background:linear-gradient(165deg,rgba(19,23,31,.72),rgba(12,15,21,.66));
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   overflow:hidden;transition:border-color .25s ease,transform .25s ease;
 }
 .step::before{
@@ -502,6 +504,13 @@ strong{font-weight:700}
 .step h3{font-size:16px;font-weight:700;margin-top:12px;letter-spacing:-.02em}
 .step p{font-size:13.2px;color:var(--muted);margin-top:7px;line-height:1.68}
 @media (max-width:920px){.process__grid{grid-template-columns:1fr;gap:30px}}
+@media (max-width:760px){
+  #process{
+    background-image:
+      linear-gradient(to bottom,var(--bg) 0%,rgba(11,13,18,.6) 5%,rgba(11,13,18,.5) 18%,rgba(11,13,18,.28) 34%,rgba(11,13,18,.24) 62%,rgba(11,13,18,.45) 90%,var(--bg) 100%),
+      url("images/process-bg.jpg");
+  }
+}
 @media (max-width:480px){.steps{grid-template-columns:1fr}}
 
 /* ---------- 문의 ---------- */
@@ -686,7 +695,7 @@ strong{font-weight:700}
           <ul class="panel__list">
             <li><span>01</span><div><strong>조직활성화 · 팀빌딩</strong><small>라포형성 · 칩빌딩 · 비전 형상화</small></div></li>
             <li><span>02</span><div><strong>회복탄력성 · 스트레스 관리</strong><small>마음의 근력 · 진단 · 자기돌봄</small></div></li>
-            <li><span>03</span><div><strong>소통 · 세대공감 · 셀프리더십</strong><small>MBTI · 교류분석 · 긍정 커뮤니케이션</small></div></li>
+            <li><span>03</span><div><strong>소통 · 세대공감 · 셀프리더십</strong><small>TCI 진단 · MBTI · 교류분석 · 긍정 커뮤니케이션</small></div></li>
             <li><span>04</span><div><strong>MC · 토크콘서트</strong><small>성과공유회 · 소통 콘서트 · 퀴즈쇼</small></div></li>
           </ul>
           <div class="panel__foot">
@@ -960,7 +969,7 @@ strong{font-weight:700}
           <h3>소통 · 세대공감 · 셀프리더십</h3>
           <p class="program__sub">다름을 이해하면 소통이 쉬워집니다</p>
           <ul>
-            <li>MBTI · 교류분석(TA) 기반 세대 이해</li>
+            <li>TCI 진단 · MBTI · 교류분석(TA) 기반 세대 이해</li>
             <li>심리학 기반 긍정 커뮤니케이션</li>
             <li>업무열정과 셀프리더십</li>
             <li>퍼실리테이션 기법 · 유쾌한 교수법</li>
