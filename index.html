@@ -226,9 +226,21 @@ strong{font-weight:700}
   background:linear-gradient(90deg,transparent,rgba(var(--accent-rgb),.85),transparent);
 }
 .panel__label{font-size:10.5px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase}
-.panel__list{margin-top:16px;display:grid;gap:2px}
-.panel__list li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.panel__list{margin-top:16px;display:grid;gap:4px}
+.panel__list li{position:relative;overflow:hidden;border-radius:12px;display:flex;gap:14px;align-items:flex-start;padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.055)}
 .panel__list li:last-child{border-bottom:0}
+.panel__list li>*{position:relative;z-index:1}
+.panel__list li::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:62%;z-index:0;pointer-events:none;
+  background-size:cover;background-position:center;opacity:.62;transition:opacity .25s ease;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 48%,rgba(0,0,0,.92) 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 48%,rgba(0,0,0,.92) 100%);
+}
+.panel__list li:hover::after{opacity:.82}
+.panel__list li:nth-child(1)::after{background-image:url('images/prog-1-teambuilding.jpg')}
+.panel__list li:nth-child(2)::after{background-image:url('images/prog-2-resilience.jpg')}
+.panel__list li:nth-child(3)::after{background-image:url('images/prog-3-leadership.jpg')}
+.panel__list li:nth-child(4)::after{background-image:url('images/prog-4-mc.jpg')}
 .panel__list span{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.06em;padding-top:4px;flex:none}
 .panel__list strong{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.02em}
 .panel__list small{display:block;font-size:12px;color:var(--muted-2);margin-top:2px;line-height:1.5}
