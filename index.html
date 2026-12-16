@@ -629,6 +629,108 @@ strong{font-weight:700}
   .btn,.pillar,.program,.ref{transition:none}
   .modal__card{animation:none}
 }
+/* ---------- 섹션 배경 사진 (ABOUT · INSTRUCTORS · PROGRAMS · REFERENCES · CONTACT) ---------- */
+#about,#instructors,#programs,#references,#contact{position:relative;overflow:hidden}
+#about::before,#instructors::before,#programs::before,#references::before,#contact::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-repeat:no-repeat;background-size:cover;
+}
+#about>.wrap,#instructors>.wrap,#programs>.wrap,#references>.wrap,#contact>.wrap{position:relative;z-index:1}
+
+#about::before{
+  background-image:
+    linear-gradient(to bottom,#0B0D12 0%,rgba(11,13,18,0) 9%,rgba(11,13,18,0) 91%,#0B0D12 100%),
+    radial-gradient(820px 540px at 16% 18%,rgba(11,13,18,.80),transparent 72%),
+    linear-gradient(102deg,rgba(11,13,18,.82) 0%,rgba(11,13,18,.76) 36%,rgba(11,13,18,.68) 68%,rgba(11,13,18,.62) 100%),
+    url("images/bg-about.jpg");
+  background-position:center 55%;
+}
+#instructors::before{
+  background-image:
+    linear-gradient(to bottom,#121620 0%,rgba(18,22,32,0) 8%,rgba(18,22,32,0) 92%,#121620 100%),
+    radial-gradient(780px 520px at 16% 10%,rgba(11,13,18,.78),transparent 72%),
+    linear-gradient(102deg,rgba(11,13,18,.84) 0%,rgba(11,13,18,.76) 40%,rgba(11,13,18,.68) 72%,rgba(11,13,18,.72) 100%),
+    url("images/bg-instructors.jpg");
+  background-position:58% 42%;
+}
+#programs::before{
+  background-image:
+    linear-gradient(to bottom,#0B0D12 0%,rgba(11,13,18,0) 8%,rgba(11,13,18,0) 92%,#0B0D12 100%),
+    radial-gradient(800px 520px at 16% 10%,rgba(11,13,18,.78),transparent 72%),
+    linear-gradient(102deg,rgba(11,13,18,.84) 0%,rgba(11,13,18,.76) 40%,rgba(11,13,18,.66) 72%,rgba(11,13,18,.70) 100%),
+    url("images/bg-programs.jpg");
+  background-position:50% 50%;
+}
+#references::before{
+  background-image:
+    linear-gradient(to bottom,#121620 0%,rgba(18,22,32,0) 8%,rgba(18,22,32,0) 92%,#121620 100%),
+    radial-gradient(800px 520px at 16% 10%,rgba(11,13,18,.78),transparent 72%),
+    radial-gradient(820px 400px at 82% 68%,rgba(11,13,18,.72),transparent 74%),
+    linear-gradient(102deg,rgba(11,13,18,.84) 0%,rgba(11,13,18,.76) 40%,rgba(11,13,18,.68) 72%,rgba(11,13,18,.72) 100%),
+    url("images/bg-references.jpg");
+  background-position:55% 45%;
+}
+#contact::before{
+  background-image:
+    linear-gradient(to bottom,#121620 0%,rgba(18,22,32,0) 8%,rgba(18,22,32,0) 90%,#07080C 100%),
+    radial-gradient(880px 760px at 4% 50%,rgba(11,13,18,.92),transparent 76%),
+    radial-gradient(720px 420px at 16% 10%,rgba(11,13,18,.78),transparent 72%),
+    linear-gradient(102deg,rgba(11,13,18,.88) 0%,rgba(11,13,18,.82) 34%,rgba(11,13,18,.68) 60%,rgba(11,13,18,.68) 100%),
+    url("images/bg-contact.jpg");
+  background-position:46% 50%;
+}
+#about .pillar{background:linear-gradient(165deg,rgba(19,23,31,.82),rgba(12,15,21,.76));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#instructors .mentor{background:linear-gradient(155deg,rgba(24,29,39,.84),rgba(13,16,23,.78));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#instructors .mentor--sub{background:linear-gradient(155deg,rgba(21,26,35,.80),rgba(13,16,23,.74))}
+#programs .program{background:linear-gradient(165deg,rgba(21,25,33,.88),rgba(14,17,23,.82));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#references .ref{background:linear-gradient(165deg,rgba(24,29,39,.84),rgba(13,16,23,.78));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#references .ref--note{background:linear-gradient(150deg,rgba(var(--accent-rgb),.14),rgba(15,18,25,.82) 65%)}
+#contact .form{background:linear-gradient(165deg,rgba(23,28,38,.86),rgba(13,16,23,.80));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
+/* ---------- 섹션 배경 사진 — 모바일/태블릿(≤900px): 상단 밴드로 두고 아래로 페이드 ---------- */
+@media (max-width:900px){
+  #about::before,#instructors::before,#programs::before,#references::before,#contact::before{
+    inset:0 0 auto;height:clamp(400px,52vh,470px);
+  }
+  #about::before{
+    height:clamp(430px,56vh,500px);
+    background-image:
+      linear-gradient(to bottom,#0B0D12 0,rgba(11,13,18,0) 26px),
+      linear-gradient(to bottom,rgba(11,13,18,.78) 0%,rgba(11,13,18,.74) 44%,rgba(11,13,18,.56) 68%,rgba(11,13,18,.84) 88%,#0B0D12 100%),
+      url("images/bg-about.jpg");
+    background-position:50% 55%;
+  }
+  #instructors::before{
+    background-image:
+      linear-gradient(to bottom,#121620 0,rgba(18,22,32,0) 26px),
+      linear-gradient(to bottom,rgba(11,13,18,.74) 0%,rgba(11,13,18,.70) 46%,rgba(11,13,18,.50) 68%,rgba(11,13,18,.82) 88%,#121620 100%),
+      url("images/bg-instructors.jpg");
+    background-position:66% 30%;
+  }
+  #programs::before{
+    background-image:
+      linear-gradient(to bottom,#0B0D12 0,rgba(11,13,18,0) 26px),
+      linear-gradient(to bottom,rgba(11,13,18,.60) 0%,rgba(11,13,18,.54) 46%,rgba(11,13,18,.40) 68%,rgba(11,13,18,.80) 88%,#0B0D12 100%),
+      url("images/bg-programs.jpg");
+    background-position:50% 45%;
+  }
+  #references::before{
+    background-image:
+      linear-gradient(to bottom,#121620 0,rgba(18,22,32,0) 26px),
+      linear-gradient(to bottom,rgba(11,13,18,.76) 0%,rgba(11,13,18,.72) 46%,rgba(11,13,18,.55) 68%,rgba(11,13,18,.84) 88%,#121620 100%),
+      url("images/bg-references.jpg");
+    background-position:52% 40%;
+  }
+  #contact::before{
+    height:clamp(270px,34vh,310px);
+    background-image:
+      linear-gradient(to bottom,#121620 0,rgba(18,22,32,0) 26px),
+      linear-gradient(to bottom,rgba(11,13,18,.76) 0%,rgba(11,13,18,.72) 44%,rgba(11,13,18,.56) 64%,rgba(11,13,18,.86) 84%,#121620 100%),
+      url("images/bg-contact.jpg");
+    background-position:46% 50%;
+  }
+}
+
 </style>
 </head>
 <body>
