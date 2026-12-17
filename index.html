@@ -386,16 +386,15 @@ strong{font-weight:700}
 
 .books{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
 .book{
-  display:grid;grid-template-columns:clamp(152px,19vw,208px) 1fr;
+  display:grid;grid-template-columns:clamp(176px,23vw,250px) 1fr;
   border:1px solid var(--line);border-radius:22px;overflow:hidden;
   background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.014));
   transition:border-color .28s ease,transform .28s ease,box-shadow .28s ease;
 }
 .book:hover{border-color:rgba(var(--accent-rgb),.3);transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.32)}
-/* 3D 목업용 스튜디오 프레임 — 은은한 아이보리·라이트 그레이 */
+/* 3D 목업용 스튜디오 프레임 — 표지가 상하로 잘리지 않도록 여유 있게 */
 .book__media{
-  position:relative;display:grid;place-items:center;overflow:hidden;
-  padding:14px 12px;
+  position:relative;overflow:hidden;aspect-ratio:4/5;
   background:
     radial-gradient(124% 82% at 50% 0%,rgba(255,255,255,.92),rgba(255,255,255,0) 62%),
     linear-gradient(180deg,#FFFFFF 0%,#FCFAF4 38%,#F1EDE2 74%,#E3DED0 100%);
@@ -403,7 +402,10 @@ strong{font-weight:700}
   box-shadow:inset -1px 0 0 rgba(0,0,0,.22);
 }
 .book__media img{
-  width:100%;height:auto;mix-blend-mode:multiply;
+  position:absolute;inset:20px;
+  width:calc(100% - 40px);height:calc(100% - 40px);
+  object-fit:contain;object-position:center;
+  mix-blend-mode:multiply;
   filter:contrast(1.02) saturate(1.02);
 }
 .book__media::after{
@@ -422,12 +424,11 @@ strong{font-weight:700}
 .book__desc{font-size:13.2px;color:var(--muted);line-height:1.72;margin-top:12px}
 .book__meta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-size:11.8px;color:var(--muted-2);line-height:1.55;letter-spacing:.005em}
 .book__meta strong{color:#B9C3D0;font-weight:600}
-@media (max-width:1020px){.book{grid-template-columns:clamp(140px,22vw,180px) 1fr}}
+@media (max-width:1020px){.book{grid-template-columns:clamp(150px,20vw,200px) 1fr}}
 @media (max-width:860px){.books{grid-template-columns:1fr}}
 @media (max-width:620px){
   .book{grid-template-columns:1fr}
-  .book__media{height:auto;padding:20px 16px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:inset 0 -1px 0 rgba(0,0,0,.22)}
-  .book__media img{width:min(78%,266px);height:auto;object-fit:contain}
+  .book__media{aspect-ratio:auto;height:clamp(300px,80vw,340px);border-right:0;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:inset 0 -1px 0 rgba(0,0,0,.22)}
   .book__desc{margin-top:10px}
 }
 
@@ -1097,7 +1098,7 @@ strong{font-weight:700}
               남의 기준표와 알고리즘의 시선에서 잠시 내려와, 22가지 심리 법칙과
               실전 워크북으로 나만의 중심을 세우는 심리 에세이.
             </p>
-            <p class="book__meta"><strong>정현우 지음</strong> · 유페이퍼</p>
+            <p class="book__meta"><strong>정현우 지음</strong></p>
           </div>
         </article>
 
