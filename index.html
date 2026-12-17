@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>러너웨이에듀 | 기업교육 · 강연 · MC 섭외</title>
 <meta name="description" content="교육은 재미가 없으면 의미도 없다! 심리학 기반 전문 강사진이 조직의 소통과 몰입, 변화를 설계합니다. 강연 · 팀빌딩 · 워크숍 · MC.">
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#0b0f17">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="러너웨이에듀">
@@ -13,6 +13,8 @@
 <meta property="og:description" content="교육은 재미가 없으면 의미도 없다! 심리학 기반 기업교육 전문 강사진의 강연 · 팀빌딩 · 워크숍 · MC.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Cpath d='M18 44V20h6v18h16v6H18z' fill='%23D4AF37'/%3E%3Ccircle cx='45' cy='23' r='4' fill='%23D4AF37'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/images/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1846,6 +1848,13 @@ strong{font-weight:700}
   });
 
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
