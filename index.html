@@ -486,6 +486,86 @@ strong{font-weight:700}
   .cw{min-height:82px;padding:12px 10px}
 }
 
+/* ---------- 현장 갤러리 ---------- */
+.shot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.shot{margin:0;position:relative;min-width:0;display:flex}
+.shot__btn{
+  position:relative;display:flex;flex-direction:column;width:100%;padding:0;overflow:hidden;
+  border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  text-align:left;transition:border-color .28s ease,transform .28s ease,box-shadow .28s ease;
+}
+.shot__media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#0F1219;border-bottom:1px solid rgba(255,255,255,.07)}
+.shot__media img{width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:transform .65s ease}
+.shot__media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,13,18,0) 62%,rgba(11,13,18,.3) 100%),
+             linear-gradient(118deg,rgba(var(--accent-rgb),.10),rgba(11,13,18,0) 46%);
+}
+.shot__btn:hover,.shot__btn:focus-visible{border-color:rgba(var(--accent-rgb),.42);transform:translateY(-3px);box-shadow:0 22px 48px rgba(0,0,0,.4)}
+.shot__btn:hover .shot__media img{transform:scale(1.05)}
+.shot__cap{display:flex;gap:10px;align-items:flex-start;padding:14px 17px 16px;margin-top:auto}
+.shot__no{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--accent);padding-top:3px;flex:none}
+.shot__title{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.42;color:#F2F5FA}
+.shot__title small{display:block;font-size:11.5px;font-weight:500;letter-spacing:-.01em;color:#AEB8C6;margin-top:3px;line-height:1.5}
+.shot__zoom{
+  position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);
+  background:rgba(9,11,16,.52);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease;
+}
+.shot__btn:hover .shot__zoom,.shot__btn:focus-visible .shot__zoom{opacity:1;transform:none}
+.shot__zoom svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round}
+.gallery__note{margin-top:18px;font-size:12.5px;color:var(--muted-2)}
+@media (max-width:980px){.shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media (max-width:560px){
+  .shot-grid{grid-template-columns:1fr;gap:12px}
+  .shot__title{font-size:13.5px}
+  .shot__cap{padding:12px 14px}
+}
+
+/* 라이트박스 */
+.lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(14px,3.4vw,44px)}
+.lightbox[hidden]{display:none}
+.lightbox__backdrop{position:absolute;inset:0;background:rgba(5,6,9,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lightbox__box{position:relative;z-index:1;width:min(1060px,100%);animation:lbIn .22s ease both}
+@keyframes lbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lightbox__figure{margin:0;text-align:center}
+.lightbox__figure img{
+  display:block;width:100%;height:auto;max-height:74vh;object-fit:contain;margin-inline:auto;
+  border-radius:14px;border:1px solid var(--line-strong);background:#07080C;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+}
+.lightbox__figure figcaption{margin-top:14px;font-size:13.5px;color:#CDD5E1;line-height:1.6}
+.lightbox__figure figcaption strong{color:#F2ECDA;font-weight:600}
+.lightbox__count{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.12em;color:var(--muted-2)}
+.lightbox__close{
+  position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.06);font-size:19px;line-height:1;color:#E6EBF3;
+}
+.lightbox__close:hover{background:rgba(255,255,255,.14)}
+.lightbox__nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line-strong);background:rgba(9,11,16,.66);color:#F2F5FA;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .2s ease,border-color .2s ease;
+}
+.lightbox__nav:hover{background:rgba(var(--accent-rgb),.24);border-color:rgba(var(--accent-rgb),.5)}
+.lightbox__nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lightbox__nav--prev{left:-66px}
+.lightbox__nav--next{right:-66px}
+@media (max-width:1180px){
+  .lightbox__nav--prev{left:6px}
+  .lightbox__nav--next{right:6px}
+  .lightbox__close{top:-42px;right:0}
+}
+@media (max-width:560px){
+  .lightbox__nav{width:40px;height:40px}
+  .lightbox__figure figcaption{font-size:12.5px;margin-top:10px}
+}
+
 /* ---------- 섭외 절차 ---------- */
 #process{
   background-image:
@@ -767,6 +847,7 @@ strong{font-weight:700}
       <a href="#instructors">강사진</a>
       <a href="#programs">교육·MC 프로그램</a>
       <a href="#references">출강 레퍼런스</a>
+      <a href="#gallery">현장 사진</a>
     </nav>
 
     <div class="header__cta">
@@ -1260,6 +1341,96 @@ strong{font-weight:700}
     </div>
   </section>
 
+  <!-- ============ GALLERY ============ -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="h2">현장 스케치<br>진행 사진</h2>
+        <p class="lead">
+          방송 진행부터 대규모 야외 행사, 기업 워크숍과 대강당 특강까지 —
+          직접 무대에 선 순간들입니다.
+        </p>
+      </div>
+
+      <div class="shot-grid sec-body">
+        <figure class="shot reveal">
+          <button class="shot__btn" type="button" data-gallery="0" data-caption="매일경제TV 방송 진행 · 「심리학을 통한 내 마음 가다듬기」" aria-label="매일경제TV 방송 진행 사진 크게 보기">
+            <span class="shot__media">
+              <img src="./images/gallery-1.jpg" alt="매일경제TV 생방송 스튜디오에서 진행을 맡아 카메라를 바라보는 정현우 대표" width="960" height="600" loading="lazy" decoding="async">
+              <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg></span>
+            </span>
+            <span class="shot__cap">
+              <span class="shot__no">01</span>
+              <span class="shot__title">매일경제TV 방송 진행<small>「심리학을 통한 내 마음 가다듬기」</small></span>
+            </span>
+          </button>
+        </figure>
+        <figure class="shot reveal">
+          <button class="shot__btn" type="button" data-gallery="1" data-caption="야외 토크콘서트 대담 MC" aria-label="야외 토크콘서트 대담 MC 사진 크게 보기">
+            <span class="shot__media">
+              <img src="./images/gallery-2.jpg" alt="야외 토크콘서트 무대에서 게스트와 마이크를 들고 대담을 진행하는 모습" width="960" height="600" loading="lazy" decoding="async">
+              <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg></span>
+            </span>
+            <span class="shot__cap">
+              <span class="shot__no">02</span>
+              <span class="shot__title">야외 토크콘서트 대담 MC</span>
+            </span>
+          </button>
+        </figure>
+        <figure class="shot reveal">
+          <button class="shot__btn" type="button" data-gallery="2" data-caption="대규모 야외 행사 · 무대 진행" aria-label="대규모 야외 행사 무대 진행 사진 크게 보기">
+            <span class="shot__media">
+              <img src="./images/gallery-3.jpg" alt="조명 타워가 세워진 대형 야외 무대에서 진행을 맡아 관중과 호흡하는 모습" width="960" height="600" loading="lazy" decoding="async">
+              <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg></span>
+            </span>
+            <span class="shot__cap">
+              <span class="shot__no">03</span>
+              <span class="shot__title">대규모 야외 행사 · 무대 진행</span>
+            </span>
+          </button>
+        </figure>
+        <figure class="shot reveal">
+          <button class="shot__btn" type="button" data-gallery="3" data-caption="소그룹 워크숍 · 테이블 코칭" aria-label="소그룹 워크숍 테이블 코칭 사진 크게 보기">
+            <span class="shot__media">
+              <img src="./images/gallery-4.jpg" alt="참가자들과 둘러앉아 과제를 함께 풀어보는 테이블 코칭 장면" width="960" height="600" loading="lazy" decoding="async">
+              <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg></span>
+            </span>
+            <span class="shot__cap">
+              <span class="shot__no">04</span>
+              <span class="shot__title">소그룹 워크숍 · 테이블 코칭</span>
+            </span>
+          </button>
+        </figure>
+        <figure class="shot reveal">
+          <button class="shot__btn" type="button" data-gallery="4" data-caption="기업 팀빌딩 · 참여형 워크숍 현장" aria-label="기업 팀빌딩 참여형 워크숍 사진 크게 보기">
+            <span class="shot__media">
+              <img src="./images/gallery-5.jpg" alt="라운드 테이블에 팀별로 모여 참여형 팀빌딩 활동을 진행하는 워크숍 현장" width="960" height="600" loading="lazy" decoding="async">
+              <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg></span>
+            </span>
+            <span class="shot__cap">
+              <span class="shot__no">05</span>
+              <span class="shot__title">기업 팀빌딩 · 참여형 워크숍 현장</span>
+            </span>
+          </button>
+        </figure>
+        <figure class="shot reveal">
+          <button class="shot__btn" type="button" data-gallery="5" data-caption="대강당 대규모 특강" aria-label="대강당 대규모 특강 사진 크게 보기">
+            <span class="shot__media">
+              <img src="./images/gallery-6.jpg" alt="대강당 스크린 앞에서 많은 청중을 대상으로 특강을 진행하는 모습" width="960" height="600" loading="lazy" decoding="async">
+              <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"/></svg></span>
+            </span>
+            <span class="shot__cap">
+              <span class="shot__no">06</span>
+              <span class="shot__title">대강당 대규모 특강</span>
+            </span>
+          </button>
+        </figure>
+      </div>
+      <p class="gallery__note">사진을 누르면 크게 볼 수 있습니다.</p>
+    </div>
+  </section>
+
   <!-- ============ PROCESS ============ -->
   <section class="section" id="process">
     <div class="wrap process__grid">
@@ -1423,6 +1594,7 @@ strong{font-weight:700}
         <a href="#instructors">강사진</a>
         <a href="#programs">교육·MC 프로그램</a>
         <a href="#references">출강 레퍼런스</a>
+        <a href="#gallery">현장 사진</a>
         <a href="#process">섭외 절차</a>
         <a href="#contact">섭외 문의</a>
         <a href="https://m.blog.naver.com/learnerway_edu" target="_blank" rel="noopener">블로그</a>
@@ -1462,6 +1634,27 @@ strong{font-weight:700}
       <summary>보낼 내용 미리보기</summary>
       <pre id="modalPreview"></pre>
     </details>
+  </div>
+</div>
+
+<!-- ============ 현장 사진 라이트박스 ============ -->
+<div class="lightbox" id="galleryLightbox" hidden>
+  <div class="lightbox__backdrop" data-lb-close></div>
+  <div class="lightbox__box" role="dialog" aria-modal="true" aria-label="현장 사진 크게 보기">
+    <button class="lightbox__close" id="lbClose" type="button" data-lb-close aria-label="닫기">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="이전 사진">
+      <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
+    </button>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="다음 사진">
+      <svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption>
+        <strong id="lbCap"></strong>
+        <span class="lightbox__count" id="lbCount"></span>
+      </figcaption>
+    </figure>
   </div>
 </div>
 
@@ -1665,6 +1858,60 @@ strong{font-weight:700}
 
     openModal(href, body);
   });
+
+  /* ---------- 현장 사진 라이트박스 ---------- */
+  var shots = Array.prototype.slice.call(document.querySelectorAll('[data-gallery]'));
+  var lb = document.getElementById('galleryLightbox');
+  if (lb && shots.length) {
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCap');
+    var lbCount = document.getElementById('lbCount');
+    var lbCloseBtn = document.getElementById('lbClose');
+    var lbPrevBtn = document.getElementById('lbPrev');
+    var lbNextBtn = document.getElementById('lbNext');
+    var current = 0;
+    var lbLastFocus = null;
+
+    function paintLb(i) {
+      current = (i + shots.length) % shots.length;
+      var img = shots[current].querySelector('img');
+      lbImg.src = img.getAttribute('src');
+      lbImg.alt = img.getAttribute('alt') || '';
+      lbCap.textContent = shots[current].getAttribute('data-caption') || '';
+      lbCount.textContent = (current + 1) + ' / ' + shots.length;
+      lbPrevBtn.hidden = shots.length < 2;
+      lbNextBtn.hidden = shots.length < 2;
+    }
+
+    function openLb(i) {
+      lbLastFocus = document.activeElement;
+      paintLb(i);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      setTimeout(function () { lbCloseBtn.focus(); }, 30);
+    }
+
+    function closeLb() {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      if (lbLastFocus && typeof lbLastFocus.focus === 'function') lbLastFocus.focus();
+    }
+
+    shots.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { openLb(i); });
+    });
+    lb.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-lb-close')) closeLb();
+    });
+    lbPrevBtn.addEventListener('click', function () { paintLb(current - 1); });
+    lbNextBtn.addEventListener('click', function () { paintLb(current + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') paintLb(current - 1);
+      else if (e.key === 'ArrowRight') paintLb(current + 1);
+    });
+  }
 })();
 </script>
 </body>
