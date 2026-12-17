@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>390 viewport check</title>
+<style>
+  html,body{margin:0;padding:0;background:#1b1b1b}
+  .frame{width:390px;height:820px;border:0;display:block;margin:0}
+</style>
+</head>
+<body>
+<iframe class="frame" id="m" src="./index.html"></iframe>
+<script>
+  var f = document.getElementById('m');
+  f.addEventListener('load', function () {
+    var d = f.contentDocument;
+    var g = d.getElementById('gallery');
+    if (g) f.contentWindow.scrollTo(0, g.getBoundingClientRect().top + f.contentWindow.scrollY - 8);
+  });
+</script>
+</body>
+</html>
