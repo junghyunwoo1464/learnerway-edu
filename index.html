@@ -229,9 +229,23 @@ strong{font-weight:700}
 }
 .panel__label{font-size:10.5px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase}
 .panel__list{margin-top:16px;display:grid;gap:4px}
-.panel__list li{position:relative;overflow:hidden;border-radius:12px;display:flex;gap:14px;align-items:flex-start;padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.055)}
+.panel__list li{position:relative;overflow:hidden;border-radius:12px;border-bottom:1px solid rgba(255,255,255,.055)}
 .panel__list li:last-child{border-bottom:0}
 .panel__list li>*{position:relative;z-index:1}
+/* 인덱스 행 = 각 프로그램 카드로 이동하는 링크 */
+.panel__list .panel__link{
+  display:flex;gap:14px;align-items:flex-start;padding:12px 11px;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;
+  transition:border-color .25s ease,background-color .25s ease,box-shadow .25s ease;
+}
+.panel__list .panel__link>span,.panel__list .panel__link>div{transition:transform .25s ease}
+.panel__list .panel__link:hover,.panel__list .panel__link:focus-visible{
+  border-color:rgba(var(--accent-rgb),.46);background-color:rgba(var(--accent-rgb),.07);
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+}
+.panel__list .panel__link:hover>span,.panel__list .panel__link:hover>div,
+.panel__list .panel__link:focus-visible>span,.panel__list .panel__link:focus-visible>div{transform:translateX(3px)}
+.panel__list .panel__link:focus-visible{outline:2px solid rgba(var(--accent-rgb),.85);outline-offset:-2px;border-radius:12px}
 .panel__list li::after{
   content:"";position:absolute;top:0;right:0;bottom:0;width:62%;z-index:0;pointer-events:none;
   background-size:cover;background-position:center;opacity:.62;transition:opacity .25s ease;
@@ -456,6 +470,16 @@ strong{font-weight:700}
 }
 .program:hover{border-color:rgba(var(--accent-rgb),.3);transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.32)}
 .program:hover::before{opacity:1}
+/* PROGRAM INDEX에서 이동해 도착한 카드 — 카드 상단이 고정 헤더에 가리지 않는 위치 + 잠깐 골드 강조 */
+.program[id]{scroll-margin-top:12px}
+@keyframes programFocusPulse{
+  0%{border-color:var(--line);box-shadow:0 0 0 0 rgba(var(--accent-rgb),0),0 0 28px rgba(var(--accent-rgb),0)}
+  16%{border-color:rgba(var(--accent-rgb),.92);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.5),0 0 36px rgba(var(--accent-rgb),.28),0 20px 46px rgba(0,0,0,.32)}
+  52%{border-color:rgba(var(--accent-rgb),.66);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.32),0 0 26px rgba(var(--accent-rgb),.16),0 20px 46px rgba(0,0,0,.32)}
+  100%{border-color:var(--line);box-shadow:0 0 0 0 rgba(var(--accent-rgb),0),0 0 28px rgba(var(--accent-rgb),0)}
+}
+.program.is-flash{animation:programFocusPulse 1.8s ease-out 1}
+.program.is-flash::before{opacity:1}
 
 /* 카드 상단 이미지 배너 — 4종 모두 같은 비율(16/9)로 잘라 카드 높이를 맞춘다 */
 .program__media{
@@ -931,10 +955,10 @@ strong{font-weight:700}
         <aside class="panel reveal" aria-label="프로그램 인덱스">
           <p class="panel__label">Program Index</p>
           <ul class="panel__list">
-            <li><span>01</span><div><strong>조직활성화 · 팀빌딩</strong><small>라포형성 · 협력 방탈출 · 오디세이팀빌딩 · 비전 형상화</small></div></li>
-            <li><span>02</span><div><strong>회복탄력성 · 스트레스 관리</strong><small>마음의 근력 · 진단 · 자기돌봄</small></div></li>
-            <li><span>03</span><div><strong>소통 · 세대공감 · 셀프리더십</strong><small>TCI 진단 · MBTI · 교류분석 · 긍정 커뮤니케이션</small></div></li>
-            <li><span>04</span><div><strong>MC · 토크콘서트</strong><small>성과공유회 · 소통 콘서트 · 퀴즈쇼</small></div></li>
+            <li><a class="panel__link" href="#program-1"><span>01</span><div><strong>조직활성화 · 팀빌딩</strong><small>라포형성 · 협력 방탈출 · 오디세이팀빌딩 · 비전 형상화</small></div></a></li>
+            <li><a class="panel__link" href="#program-2"><span>02</span><div><strong>회복탄력성 · 스트레스 관리</strong><small>마음의 근력 · 진단 · 자기돌봄</small></div></a></li>
+            <li><a class="panel__link" href="#program-3"><span>03</span><div><strong>소통 · 세대공감 · 셀프리더십</strong><small>TCI 진단 · MBTI · 교류분석 · 긍정 커뮤니케이션</small></div></a></li>
+            <li><a class="panel__link" href="#program-4"><span>04</span><div><strong>MC · 토크콘서트</strong><small>성과공유회 · 소통 콘서트 · 퀴즈쇼</small></div></a></li>
           </ul>
           <div class="panel__foot">
             <span>기업 · 공공기관 · 병원 · 제조</span>
@@ -1177,7 +1201,7 @@ strong{font-weight:700}
       </div>
 
       <div class="program-grid sec-body">
-        <article class="program reveal">
+        <article class="program reveal" id="program-1">
           <div class="program__media">
             <img src="images/prog-1-teambuilding.jpg" alt="기업 팀빌딩 워크숍에서 손을 모아 하이파이브하는 참가자들" width="900" height="595" decoding="async">
           </div>
@@ -1208,7 +1232,7 @@ strong{font-weight:700}
           </div>
         </article>
 
-        <article class="program reveal">
+        <article class="program reveal" id="program-2">
           <div class="program__media">
             <img src="images/prog-2-resilience.jpg?v=2" alt="밝은 사무실에서 웃으며 이야기를 나누는 직장인들" width="900" height="450" decoding="async">
           </div>
@@ -1239,7 +1263,7 @@ strong{font-weight:700}
           </div>
         </article>
 
-        <article class="program reveal">
+        <article class="program reveal" id="program-3">
           <div class="program__media">
             <img src="images/prog-3-leadership.jpg" alt="계단처럼 쌓은 나무 블록 위에 목표 표시 블록을 올리는 손" width="900" height="575" decoding="async">
           </div>
@@ -1271,7 +1295,7 @@ strong{font-weight:700}
           </div>
         </article>
 
-        <article class="program reveal">
+        <article class="program reveal" id="program-4">
           <div class="program__media">
             <img src="images/prog-4-mc.jpg" alt="기업 CEO 토크콘서트 행사장에서 진행을 맡은 MC와 객석" width="900" height="522" decoding="async">
           </div>
@@ -1963,6 +1987,93 @@ strong{font-weight:700}
       }, reduceMotion ? 0 : 520);
     }
   });
+
+  /* ---------- PROGRAM INDEX 01~04 → 각 프로그램 카드 이동 + 도착 강조 ---------- */
+  var programCards = [1, 2, 3, 4]
+    .map(function (n) { return document.getElementById('program-' + n); })
+    .filter(Boolean);
+  var flashTimer = null;
+  var arrivalTimer = null;
+  var arrivalPoll = null;
+  var lastScrollAt = 0;
+  window.addEventListener('scroll', function () { lastScrollAt = Date.now(); }, { passive: true });
+
+  function flashProgram(target) {
+    if (!target) return;
+    programCards.forEach(function (card) {
+      if (card !== target) card.classList.remove('is-flash');
+    });
+    target.classList.remove('is-flash');
+    void target.offsetWidth;
+    target.classList.add('is-flash');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { target.classList.remove('is-flash'); }, 1950);
+  }
+
+  /* 이동 전에 대상 카드를 즉시 보이게 해서 등장 애니메이션(translateY 18px)이 도착 위치를 밀지 않게 한다 */
+  function revealNow(el) {
+    if (!el.classList.contains('reveal') || el.classList.contains('is-visible')) return;
+    el.style.transition = 'none';
+    el.style.transitionDelay = '0ms';
+    el.classList.add('is-visible');
+    void el.offsetWidth;
+    requestAnimationFrame(function () {
+      el.style.transition = '';
+      el.style.transitionDelay = '';
+    });
+  }
+
+  /* 스크롤이 멈춰 카드에 도착했을 때 한 번만 강조 (scrollend + 스크롤 정지 감지) */
+  function flashOnArrival(target) {
+    if (!target) return;
+    var fired = false;
+    var startedAt = Date.now();
+    function fire() {
+      if (fired) return;
+      fired = true;
+      window.removeEventListener('scrollend', fire);
+      clearInterval(arrivalPoll);
+      clearTimeout(arrivalTimer);
+      flashProgram(target);
+    }
+    if ('onscrollend' in window) window.addEventListener('scrollend', fire);
+    clearInterval(arrivalPoll);
+    clearTimeout(arrivalTimer);
+    arrivalPoll = setInterval(function () {
+      if (fired) { clearInterval(arrivalPoll); return; }
+      /* 클릭 직후 기본 이동이 시작되기를 잠시 기다렸다가, 스크롤이 160ms 넘게 멈춰 있으면 도착으로 본다 */
+      if (Date.now() - startedAt > 280 && Date.now() - lastScrollAt > 160) fire();
+    }, 60);
+    /* 안전용 상한 (모바일 긴 이동도 보통 1.5초 안에 끝난다) */
+    arrivalTimer = setTimeout(fire, 2600);
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a.panel__link');
+    if (!link) return;
+    var href = link.getAttribute('href');
+    var target = href ? document.querySelector(href) : null;
+    if (!target) return;
+    revealNow(target);
+    /* 지금 주소가 이미 같은 해시여도 다시 해당 카드로 부드럽게 이동 */
+    if (location.hash === href) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+    flashOnArrival(target);
+  });
+
+  /* #program-1 ~ #program-4 주소로 바로 들어온 경우에도 도착한 카드를 강조 */
+  (function () {
+    var m = /^#program-([1-4])$/.exec(location.hash);
+    if (!m) return;
+    var target = document.getElementById('program-' + m[1]);
+    if (!target) return;
+    setTimeout(function () {
+      revealNow(target);
+      flashProgram(target);
+    }, reduceMotion ? 0 : 350);
+  })();
 
 })();
 </script>
