@@ -495,6 +495,8 @@ strong{font-weight:700}
   border:1px solid var(--line);border-radius:10px;background:#0F1219;
 }
 .shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+/* 원본 비율을 유지해야 하는 사진(방송 캡처 자막·로고, 현장 인물)은 잘라내지 않고 전체를 보여준다 */
+.shot--fit img{object-fit:contain;background:#0F1219}
 @media (max-width:900px){
   .shot-grid{gap:8px}
   .shot{border-radius:9px}
@@ -1292,8 +1294,8 @@ strong{font-weight:700}
       </div>
 
       <div class="shot-grid sec-body">
-        <figure class="shot">
-          <img src="./images/gallery-1.jpg" alt="매일경제TV 생방송 스튜디오에서 진행을 맡아 카메라를 바라보는 정현우 대표" width="960" height="600" loading="lazy" decoding="async">
+        <figure class="shot shot--fit">
+          <img src="./images/gallery-1.jpg?v=2" alt="매일경제TV 생방송 스튜디오에서 진행을 맡아 카메라를 바라보는 정현우 대표" width="756" height="533" loading="lazy" decoding="async">
         </figure>
         <figure class="shot">
           <img src="./images/gallery-2.jpg" alt="야외 토크콘서트 무대에서 게스트와 마이크를 들고 대담을 진행하는 모습" width="960" height="600" loading="lazy" decoding="async">
@@ -1304,8 +1306,8 @@ strong{font-weight:700}
         <figure class="shot">
           <img src="./images/gallery-4.jpg" alt="참가자들과 둘러앉아 과제를 함께 풀어보는 테이블 코칭 장면" width="960" height="600" loading="lazy" decoding="async">
         </figure>
-        <figure class="shot">
-          <img src="./images/gallery-5.jpg" alt="라운드 테이블에 팀별로 모여 참여형 팀빌딩 활동을 진행하는 워크숍 현장" width="960" height="600" loading="lazy" decoding="async">
+        <figure class="shot shot--fit">
+          <img src="./images/gallery-5.jpg?v=2" alt="라운드 테이블에 팀별로 모여 참여형 팀빌딩 활동을 진행하는 워크숍 현장" width="558" height="419" loading="lazy" decoding="async">
         </figure>
         <figure class="shot">
           <img src="./images/gallery-6.jpg" alt="대강당 스크린 앞에서 많은 청중을 대상으로 특강을 진행하는 모습" width="960" height="600" loading="lazy" decoding="async">
