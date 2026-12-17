@@ -374,6 +374,62 @@ strong{font-weight:700}
   .mentor__name small{display:block;margin-left:0;margin-top:6px}
 }
 
+/* ---------- 대표 저서 ---------- */
+#books{position:relative;overflow:hidden}
+#books::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(920px 520px at 82% 4%,rgba(var(--accent-rgb),.10),transparent 66%),
+    radial-gradient(760px 460px at 6% 92%,rgba(72,104,196,.08),transparent 68%);
+}
+#books>.wrap{position:relative;z-index:1}
+
+.books{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+.book{
+  display:grid;grid-template-columns:clamp(152px,19vw,208px) 1fr;
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.014));
+  transition:border-color .28s ease,transform .28s ease,box-shadow .28s ease;
+}
+.book:hover{border-color:rgba(var(--accent-rgb),.3);transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.32)}
+/* 3D 목업용 스튜디오 프레임 — 은은한 아이보리·라이트 그레이 */
+.book__media{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  padding:14px 12px;
+  background:
+    radial-gradient(112% 86% at 50% 8%,#FFFFFF 0%,#FCFAF5 44%,#EFEBE1 84%,#E6E2D7 100%);
+  border-right:1px solid rgba(255,255,255,.1);
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.22);
+}
+.book__media img{
+  width:100%;height:auto;mix-blend-mode:multiply;
+  filter:contrast(1.02) saturate(1.02);
+}
+.book__media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 34%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.32);
+}
+.book__body{padding:clamp(18px,2.1vw,26px);display:flex;flex-direction:column;min-width:0}
+.book__badge{
+  align-self:flex-start;padding:4px 10px;border-radius:999px;line-height:1.35;
+  font-size:10.5px;font-weight:600;letter-spacing:.01em;
+  color:#E6D69B;border:1px solid rgba(var(--accent-rgb),.32);background:rgba(var(--accent-rgb),.1);
+}
+.book__title{font-size:clamp(17.5px,1.9vw,21px);font-weight:800;letter-spacing:-.03em;line-height:1.38;margin-top:12px}
+.book__sub{font-size:12.8px;color:#C6CFDB;line-height:1.62;margin-top:6px}
+.book__desc{font-size:13.2px;color:var(--muted);line-height:1.72;margin-top:12px}
+.book__meta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);font-size:11.8px;color:var(--muted-2);line-height:1.55;letter-spacing:.005em}
+.book__meta strong{color:#B9C3D0;font-weight:600}
+@media (max-width:1020px){.book{grid-template-columns:clamp(140px,22vw,180px) 1fr}}
+@media (max-width:860px){.books{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .book{grid-template-columns:1fr}
+  .book__media{height:clamp(206px,56vw,268px);padding:16px 12px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:inset 0 -1px 0 rgba(0,0,0,.22)}
+  .book__media img{width:auto;height:100%;max-width:100%}
+  .book__desc{margin-top:10px}
+}
+
 /* ---------- 프로그램 ---------- */
 .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:1fr}
 .program{
@@ -785,6 +841,7 @@ strong{font-weight:700}
     <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
       <a href="#about">소개</a>
       <a href="#instructors">강사진</a>
+      <a href="#books">저서</a>
       <a href="#programs">교육·MC 프로그램</a>
       <a href="#references">출강 레퍼런스</a>
       <a href="#gallery">현장 사진</a>
@@ -1009,6 +1066,53 @@ strong{font-weight:700}
                 <span class="chip">성장마인드셋 · 동기부여</span>
               </div>
             </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOKS ============ -->
+  <section class="section" id="books">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Books</p>
+        <h2 class="h2">강의실 밖에서도<br>이어지는 마음 공부</h2>
+        <p class="lead">
+          수많은 강의와 워크숍 현장에서 다듬어 온 심리학을 두 권의 책에 담았습니다.
+        </p>
+      </div>
+
+      <div class="books sec-body">
+        <article class="book reveal">
+          <div class="book__media">
+            <img src="./images/book-naro-seoneun-simrihak.jpg" alt="정현우 지음 《나로 서는 심리학》 3D 입체 목업 표지" width="1000" height="1250" loading="lazy" decoding="async">
+          </div>
+          <div class="book__body">
+            <span class="book__badge">2026.12 출간 예정</span>
+            <h3 class="book__title">《나로 서는 심리학》</h3>
+            <p class="book__sub">AI 시대, 남의 기준표에서 내려오는 22가지 마음 습관</p>
+            <p class="book__desc">
+              남의 기준표와 알고리즘의 시선에서 잠시 내려와, 22가지 심리 법칙과
+              실전 워크북으로 나만의 중심을 세우는 심리 에세이.
+            </p>
+            <p class="book__meta"><strong>정현우 지음</strong> · 유페이퍼</p>
+          </div>
+        </article>
+
+        <article class="book reveal">
+          <div class="book__media">
+            <img src="./images/book-jigeum-jamsi-nae-maeum.jpg" alt="정현우·조현미 공저 《지금 잠시 내 마음 가다듬기》 3D 입체 목업 표지" width="1000" height="1250" loading="lazy" decoding="async">
+          </div>
+          <div class="book__body">
+            <span class="book__badge">2024.09 출간 · 종이책 / 전자책</span>
+            <h3 class="book__title">《지금 잠시 내 마음 가다듬기》</h3>
+            <p class="book__sub">심리전문가가 전하는 마음 다스리기 50가지 방법</p>
+            <p class="book__desc">
+              불안과 스트레스, 관계의 피로 속에서 마음을 다스리는
+              심리전문가의 50가지 실전 기술과 체크리스트를 담은 마음 관리 지침서.
+            </p>
+            <p class="book__meta"><strong>정현우 · 조현미 공저</strong> · 미다스북스 (264쪽)</p>
           </div>
         </article>
       </div>
@@ -1477,6 +1581,7 @@ strong{font-weight:700}
       <nav class="footer__nav" aria-label="바로가기">
         <a href="#about">소개</a>
         <a href="#instructors">강사진</a>
+        <a href="#books">대표 저서</a>
         <a href="#programs">교육·MC 프로그램</a>
         <a href="#references">출강 레퍼런스</a>
         <a href="#gallery">현장 사진</a>
