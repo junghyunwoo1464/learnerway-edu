@@ -1955,12 +1955,11 @@ strong{font-weight:700}
       setTimeout(function () { form.classList.remove('is-flash'); }, 2000);
     }
 
-    /* PC에서만 문의 내용 칸으로 커서를 옮긴다(모바일은 키보드가 화면을 가리지 않도록) */
-    if (messageInput && !narrow) {
+    /* PC에서는 첫 입력칸에서 바로 타이핑할 수 있게 커서를 옮긴다(모바일은 키보드가 화면을 가리지 않도록 그대로 둔다) */
+    var firstInput = document.getElementById('org');
+    if (firstInput && !narrow && !firstInput.value.trim()) {
       setTimeout(function () {
-        messageInput.focus({ preventScroll: true });
-        var len = messageInput.value.length;
-        try { messageInput.setSelectionRange(len, len); } catch (err) {}
+        firstInput.focus({ preventScroll: true });
       }, reduceMotion ? 0 : 520);
     }
   });
