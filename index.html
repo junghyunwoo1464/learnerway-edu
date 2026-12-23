@@ -649,7 +649,7 @@ strong{font-weight:700}
 /* ---------- 현장 갤러리 (컴팩트 정적 썸네일 바둑판) ---------- */
 .section--gallery{padding-block:clamp(40px,5.2vw,70px)}
 .section--gallery .sec-head + .sec-body{margin-top:clamp(16px,2.2vw,24px)}
-.shot-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.shot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:840px}
 .shot{
   position:relative;margin:0;min-width:0;overflow:hidden;line-height:0;
   border:1px solid var(--line);border-radius:10px;background:#0F1219;
@@ -662,7 +662,7 @@ strong{font-weight:700}
   .shot{border-radius:9px}
 }
 @media (max-width:760px){
-  .shot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:none}
   .shot{border-radius:8px}
 }
 
@@ -1595,6 +1595,12 @@ strong{font-weight:700}
         </figure>
         <figure class="shot">
           <img src="./images/gallery-6.jpg" alt="대강당 스크린 앞에서 많은 청중을 대상으로 특강을 진행하는 모습" width="960" height="600" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot shot--fit">
+          <img src="./images/gallery-7.jpg?v=50" alt="매일경제TV LIVE 방송에서 강사 프로필을 소개하는 정현우 대표" width="1280" height="716" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot shot--fit">
+          <img src="./images/gallery-8.jpg?v=50" alt="매일경제TV 《스페셜 건강백세》 '현재 나의 심리 상태는?' 코너에 출연한 모습" width="1280" height="689" loading="lazy" decoding="async">
         </figure>
       </div>
     </div>
